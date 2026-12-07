@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORES Lab 1 — Hello World &amp; Airline CRUD</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+            margin: 0;
+            padding: 32px 16px;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 28px 32px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+        h1 { margin-top: 0; color: #0f172a; }
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .card .label { color: #64748b; font-size: 0.85rem; }
+        .card .value { font-size: 1.6rem; font-weight: 700; color: #0f172a; margin-top: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; font-size: 0.9rem; color: #475569; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <span class="badge">PORES · Лабораторная работа №1 · Вариант 9 (Авиакомпания)</span>
+    <h1 th:text="${greeting}">Hello, world!</h1>
+    <p>Spring Boot MVC приложение с подключением к PostgreSQL через JDBC-драйвер и CRUD-операциями для 4 таблиц.</p>
+
+    <div class="grid">
+        <div class="card">
+            <div class="label">Авиакомпании</div>
+            <div class="value" th:text="${airlinesCount}">0</div>
+        </div>
+        <div class="card">
+            <div class="label">Производители</div>
+            <div class="value" th:text="${manufacturersCount}">0</div>
+        </div>
+        <div class="card">
+            <div class="label">Модели самолётов</div>
+            <div class="value" th:text="${modelsCount}">0</div>
+        </div>
+        <div class="card">
+            <div class="label">Самолёты (флот)</div>
+            <div class="value" th:text="${aircraftsCount}">0</div>
+        </div>
+    </div>
+
+    <h2>Доступные CRUD API эндпоинты</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Таблица БД</th>
+            <th>Базовый URL</th>
+            <th>Операции</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td><code>airlines</code></td>
+            <td><a href="/api/airlines">/api/airlines</a></td>
+            <td><code>GET</code>, <code>GET /{id}</code>, <code>POST</code>, <code>PUT /{id}</code>, <code>DELETE /{id}</code></td>
+        </tr>
+        <tr>
+            <td><code>manufacturers</code></td>
+            <td><a href="/api/manufacturers">/api/manufacturers</a></td>
+            <td><code>GET</code>, <code>GET /{id}</code>, <code>POST</code>, <code>PUT /{id}</code>, <code>DELETE /{id}</code></td>
+        </tr>
+        <tr>
+            <td><code>aircraft_models</code></td>
+            <td><a href="/api/models">/api/models</a></td>
+            <td><code>GET</code>, <code>GET /{id}</code>, <code>POST</code>, <code>PUT /{id}</code>, <code>DELETE /{id}</code></td>
+        </tr>
+        <tr>
+            <td><code>aircrafts</code></td>
+            <td><a href="/api/aircrafts">/api/aircrafts</a></td>
+            <td><code>GET</code>, <code>GET /{id}</code>, <code>POST</code>, <code>PUT /{id}</code>, <code>DELETE /{id}</code></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
