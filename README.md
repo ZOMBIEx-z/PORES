@@ -1,1 +1,87 @@
-# PORES
+# PORES — Лабораторные работы №1 и №2 (Вариант 9: Авиакомпания)
+
+Репозиторий содержит две лабораторные работы в отдельных каталогах, выполненные по **Варианту 9 (Авиакомпания)**:
+
+> *Определить иерархию самолетов. Создать авиакомпанию. Посчитать общую вместимость и грузоподъемность. Провести сортировку самолетов компании по дальности полета. Найти самолет в компании, соответствующий заданному диапазону параметров потребления горючего.*
+
+---
+
+## Структура репозитория
+
+```text
+PORES/
+├── lab1/              # ЛР №1: Spring Boot + MVC (5 слоёв) + PostgreSQL (JDBC) + Hello World + CRUD для 4 таблиц
+└── lab2/              # ЛР №2 (на базе ЛР №1): бизнес-логика варианта 9 + отдельный SPA (React + TypeScript)
+    ├── docker-compose.yml
+    ├── backend/       # Spring Boot REST API (domain, dao, service, controller, view)
+    └── frontend/      # Отдельный React + TypeScript + Vite SPA
+```
+
+## Архитектура (5 обязательных слоёв)
+
+В обеих работах бэкенд разделён на 5 уровней (`com.pores.airline`):
+1. **Domain layer (`domain/`)** — POJO-сущности (`Airline`, `Manufacturer`, `AircraftModel`) и ООП-иерархия самолётов: абстрактный `Aircraft` → `PassengerAircraft`, `CargoAircraft`, `RegionalAircraft`.
+2. **DAO layer (`dao/`)** — прямой доступ к PostgreSQL через JDBC-драйвер (`JdbcTemplate` + SQL-запросы).
+3. **Service layer (`service/`)** — бизнес-логика, транзакции (`@Transactional`), валидация ссылок и бизнес-правил.
+4. **Controller layer (`controller/`)** — обработка HTTP-запросов, валидация входных данных, глобальный обработчик ошибок (`GlobalExceptionHandler`).
+5. **View layer (`view/` + `templates/` в ЛР №1, отдельный React SPA в ЛР №2)** — DTO-модели представления, страница «Hello world» (ЛР №1) и многостраничный SPA-интерфейс (ЛР №2).
+
+## Схема базы данных (PostgreSQL, 4 таблицы)
+
+1. `airlines` — авиакомпании (`name`, `iata_code`, `country`, `founded_year`, `hub_airport`)
+2. `manufacturers` — производители самолётов (`name`, `country`, `founded_year`)
+3. `aircraft_models` — модели самолётов и лётно-технические характеристики (`manufacturer_id`, `model_name`, `aircraft_type`, `passenger_capacity`, `cargo_capacity_tons`, `flight_range_km`, `fuel_consumption_lph`, `cruise_speed_kmh`)
+4. `aircrafts` — конкретные борты во флоте авиакомпаний (`airline_id`, `model_id`, `registration_number`, `manufacture_year`, `status`, `flight_hours`, спецатрибуты подтипов иерархии)
+
+---
+
+## Быстрый запуск
+
+### Требования
+- Java 21+ (проверено на OpenJDK 25)
+- Apache Maven 3.9+
+- Docker & Docker Compose (для PostgreSQL 16)
+- Node.js 20+ и npm (для фронтенда ЛР №2)
+
+### Запуск ЛР №1 (`lab1/`)
+
+```bash
+cd lab1
+docker compose up -d
+mvn spring-boot:run
+```
+
+- Страница «Hello world» и список эндпоинтов: `http://localhost:8080/`
+- CRUD REST API: `/api/airlines`, `/api/manufacturers`, `/api/models`, `/api/aircrafts`
+- Запуск тестов (без Docker, на H2 в режиме PostgreSQL): `mvn test`
+- Остановка БД: `docker compose down`
+
+### Запуск ЛР №2 (`lab2/`)
+
+1. Поднять PostgreSQL и бэкенд:
+   ```bash
+   cd lab2
+   docker compose up -d
+   cd backend
+   mvn spring-boot:run
+   ```
+2. В отдельном терминале запустить SPA-фронтенд:
+   ```bash
+   cd lab2/frontend
+   npm install
+   npm run dev
+   ```
+3. Открыть веб-интерфейс: `http://localhost:5173`
+
+**Бизнес-эндпоинты ЛР №2 (Вариант 9):**
+- `GET /api/airlines/{id}/fleet/summary?activeOnly=false` — общая вместимость, грузоподъёмность и разбивка по иерархии
+- `GET /api/airlines/{id}/fleet/sorted-by-range?direction=desc&activeOnly=false` — сортировка флота по дальности полёта
+- `GET /api/airlines/{id}/fleet/search-fuel?minFuel=1800&maxFuel=3000&type=PASSENGER` — поиск самолётов в компании по диапазону расхода горючего
+- `PATCH /api/aircrafts/{id}/status` — смена статуса борта (`ACTIVE` / `MAINTENANCE` / `RETIRED`) с контролем переходов
+- `POST /api/aircrafts/{id}/transfer` — перевод борта в другую авиакомпанию в одной транзакции
+
+**Тесты и сборка ЛР №2:**
+```bash
+cd lab2/backend && mvn test
+cd lab2/frontend && npm run build
+```

@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: airline-lab2-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/airline_db}
+    username: ${DB_USER:airline_user}
+    password: ${DB_PASSWORD:airline_pass}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+      encoding: UTF-8
+  thymeleaf:
+    cache: false

@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/types.ts","./src/api/client.ts","./src/pages/AircraftsPage.tsx","./src/pages/AirlinesPage.tsx","./src/pages/FleetDashboardPage.tsx","./src/pages/ManufacturersPage.tsx","./src/pages/ModelsPage.tsx"],"version":"5.9.3"}
