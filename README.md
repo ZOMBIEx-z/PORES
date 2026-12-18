@@ -1,6 +1,6 @@
-# PORES — Лабораторные работы №1 и №2 (Вариант 9: Авиакомпания)
+# PORES — Лабораторные работы №1, №2 и №3 (Вариант 9: Авиакомпания)
 
-Репозиторий содержит две лабораторные работы в отдельных каталогах, выполненные по **Варианту 9 (Авиакомпания)**:
+Репозиторий содержит три лабораторные работы в отдельных каталогах, выполненные по **Варианту 9 (Авиакомпания)**:
 
 > *Определить иерархию самолетов. Создать авиакомпанию. Посчитать общую вместимость и грузоподъемность. Провести сортировку самолетов компании по дальности полета. Найти самолет в компании, соответствующий заданному диапазону параметров потребления горючего.*
 
@@ -11,10 +11,14 @@
 ```text
 PORES/
 ├── lab1/              # ЛР №1: Spring Boot + MVC (5 слоёв) + PostgreSQL (JDBC) + Hello World + CRUD для 4 таблиц
-└── lab2/              # ЛР №2 (на базе ЛР №1): бизнес-логика варианта 9 + отдельный SPA (React + TypeScript)
+├── lab2/              # ЛР №2 (на базе ЛР №1): бизнес-логика варианта 9 + отдельный SPA (React + TypeScript)
+│   ├── docker-compose.yml
+│   ├── backend/       # Spring Boot REST API (domain, dao, service, controller, view)
+│   └── frontend/      # Отдельный React + TypeScript + Vite SPA
+└── lab3/              # ЛР №3 (на базе ЛР №2): Spring Security (сессии + CSRF), RBAC, BCrypt, валидация, чартерные заявки
     ├── docker-compose.yml
-    ├── backend/       # Spring Boot REST API (domain, dao, service, controller, view)
-    └── frontend/      # Отдельный React + TypeScript + Vite SPA
+    ├── backend/       # Spring Boot + Spring Security + JDBC + Jakarta Validation
+    └── frontend/      # React SPA: вход/регистрация, личный кабинет, админ-панель, страница 403
 ```
 
 ## Архитектура (5 обязательных слоёв)
@@ -81,4 +85,32 @@ docker compose up --build -d
 ```bash
 cd lab2/backend && mvn test
 cd lab2/frontend && npm run build
+```
+
+### Запуск ЛР №3 (`lab3/`)
+
+Полный запуск через Docker Compose (PostgreSQL + backend + frontend SPA):
+```bash
+cd lab3
+docker compose up --build -d
+```
+
+- Веб-интерфейс (React SPA через Nginx): `http://localhost:5173`
+- Backend REST API: `http://localhost:8080/api/...`
+- Остановка контейнеров: `docker compose down`
+
+**Демо-пользователи (создаются автоматически при первом запуске, пароли хешируются через BCrypt):**
+- Администратор (`ROLE_ADMIN`, `ROLE_USER`): `admin` / `admin123` (`admin@pores.local`)
+- Пользователь (`ROLE_USER`): `user` / `user123` (`user@pores.local`)
+
+**Новые эндпоинты ЛР №3:**
+- `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `GET /api/auth/csrf`
+- `GET /api/charters/my`, `POST /api/charters`, `POST /api/charters/{id}/cancel` — для авторизованных пользователей (`USER`/`ADMIN`)
+- `GET /api/charters`, `PATCH /api/charters/{id}/status`, `DELETE /api/charters/{id}`, `GET /api/admin/users` — только для `ADMIN`
+- `POST/PUT/PATCH/DELETE` на `/api/airlines/**`, `/api/manufacturers/**`, `/api/models/**`, `/api/aircrafts/**` — только для `ADMIN`
+
+**Тесты и сборка ЛР №3:**
+```bash
+cd lab3/backend && mvn test
+cd lab3/frontend && npm install && npm run build
 ```
