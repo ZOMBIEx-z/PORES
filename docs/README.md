@@ -11,6 +11,8 @@
 | ЛР №3 | [lab3-how-it-works.md](lab3-how-it-works.md) | Spring Security 6 (сессии `JSESSIONID` + BCrypt + SPA CSRF `X-XSRF-TOKEN`), RBAC (`ROLE_USER` / `ROLE_ADMIN`), валидация с `fieldErrors`, личный кабинет с чартерными заявками, админ-панель и страница 403 |
 | ЛР №4 | [lab4-how-it-works.md](lab4-how-it-works.md) | Unit-тесты (JUnit 5 + Mockito), интеграционные тесты (Spring MockMvc + H2), E2E-тесты (Playwright TypeScript), автоинициализация PostgreSQL через `/docker-entrypoint-initdb.d/`, GitHub Actions CI |
 
+> **Нужно максимально простое объяснение по коду?** Открой [code-walkthrough-for-beginners.md](code-walkthrough-for-beginners.md) — разбор ключевых классов, методов и аннотаций «для чайников».
+
 ## Эволюция проекта
 
 ```mermaid
