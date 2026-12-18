@@ -145,3 +145,12 @@ npm run test:e2e
 
 **CI/CD (GitHub Actions):**
 - Конвейер описан в [`.github/workflows/ci.yml`](.github/workflows/ci.yml) и автоматически запускает сборку и тесты `lab4` при каждом `push` в `main`/`master` и в `pull_request`.
+
+## Документация для защиты (`docs/`)
+
+Подробное описание работы каждой лабораторной (архитектура, схема БД, потоки запросов, тесты, запуск и типовые вопросы на защите):
+- [Общий обзор (`docs/README.md`)](docs/README.md)
+- [ЛР №1 — как это работает](docs/lab1-how-it-works.md)
+- [ЛР №2 — как это работает](docs/lab2-how-it-works.md)
+- [ЛР №3 — как это работает](docs/lab3-how-it-works.md)
+- [ЛР №4 — как это работает](docs/lab4-how-it-works.md)
