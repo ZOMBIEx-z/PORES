@@ -26,7 +26,7 @@ function AppShell() {
       <header className="topbar">
         <div className="brand">
           PORES · Авиакомпания
-          <span>Вариант 9 · ЛР №3</span>
+          <span>Вариант 9 · ЛР №4</span>
         </div>
 
         <nav className="nav">
