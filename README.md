@@ -45,33 +45,30 @@ PORES/
 
 ### Запуск ЛР №1 (`lab1/`)
 
+Полный запуск через Docker Compose (PostgreSQL + приложение):
 ```bash
 cd lab1
-docker compose up -d
-mvn spring-boot:run
+docker compose up --build -d
 ```
 
 - Страница «Hello world» и список эндпоинтов: `http://localhost:8080/`
 - CRUD REST API: `/api/airlines`, `/api/manufacturers`, `/api/models`, `/api/aircrafts`
 - Запуск тестов (без Docker, на H2 в режиме PostgreSQL): `mvn test`
-- Остановка БД: `docker compose down`
+- Остановка контейнеров: `docker compose down`
 
 ### Запуск ЛР №2 (`lab2/`)
 
-1. Поднять PostgreSQL и бэкенд:
-   ```bash
-   cd lab2
-   docker compose up -d
-   cd backend
-   mvn spring-boot:run
-   ```
-2. В отдельном терминале запустить SPA-фронтенд:
-   ```bash
-   cd lab2/frontend
-   npm install
-   npm run dev
-   ```
-3. Открыть веб-интерфейс: `http://localhost:5173`
+Полный запуск через Docker Compose (PostgreSQL + backend + frontend SPA):
+```bash
+cd lab2
+docker compose up --build -d
+```
+
+- Веб-интерфейс (React SPA через Nginx): `http://localhost:5173`
+- Backend REST API: `http://localhost:8080/api/...`
+- Остановка контейнеров: `docker compose down`
+
+> Локальный запуск без контейнеров приложения: поднимите только БД (`docker compose up -d postgres`), затем выполните `cd backend && mvn spring-boot:run` и в отдельном терминале `cd frontend && npm install && npm run dev`.
 
 **Бизнес-эндпоинты ЛР №2 (Вариант 9):**
 - `GET /api/airlines/{id}/fleet/summary?activeOnly=false` — общая вместимость, грузоподъёмность и разбивка по иерархии

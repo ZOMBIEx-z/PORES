@@ -16,5 +16,30 @@ services:
       timeout: 5s
       retries: 10
 
+  backend:
+    build:
+      context: ./backend
+    container_name: pores-lab2-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-airline_db}
+      DB_USER: ${POSTGRES_USER:-airline_user}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-airline_pass}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: pores-lab2-frontend
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    restart: unless-stopped
+
 volumes:
   pores_lab2_pgdata:
