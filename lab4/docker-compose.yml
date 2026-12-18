@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pores-lab4-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-airline_db}
+      POSTGRES_USER: ${POSTGRES_USER:-airline_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-airline_pass}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pores_lab4_pgdata:/var/lib/postgresql/data
+      - ./backend/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./backend/src/main/resources/data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-airline_user} -d ${POSTGRES_DB:-airline_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: pores-lab4-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-airline_db}
+      DB_USER: ${POSTGRES_USER:-airline_user}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-airline_pass}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: pores-lab4-frontend
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    restart: unless-stopped
+
+volumes:
+  pores_lab4_pgdata:

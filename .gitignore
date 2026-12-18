@@ -10,6 +10,8 @@ node_modules/
 dist/
 .vite/
 *.local
+playwright-report/
+test-results/
 
 # IDE & OS
 .idea/

@@ -1,6 +1,6 @@
-# PORES — Лабораторные работы №1, №2 и №3 (Вариант 9: Авиакомпания)
+# PORES — Лабораторные работы №1–№4 (Вариант 9: Авиакомпания)
 
-Репозиторий содержит три лабораторные работы в отдельных каталогах, выполненные по **Варианту 9 (Авиакомпания)**:
+Репозиторий содержит четыре лабораторные работы в отдельных каталогах, выполненные по **Варианту 9 (Авиакомпания)**:
 
 > *Определить иерархию самолетов. Создать авиакомпанию. Посчитать общую вместимость и грузоподъемность. Провести сортировку самолетов компании по дальности полета. Найти самолет в компании, соответствующий заданному диапазону параметров потребления горючего.*
 
@@ -15,10 +15,14 @@ PORES/
 │   ├── docker-compose.yml
 │   ├── backend/       # Spring Boot REST API (domain, dao, service, controller, view)
 │   └── frontend/      # Отдельный React + TypeScript + Vite SPA
-└── lab3/              # ЛР №3 (на базе ЛР №2): Spring Security (сессии + CSRF), RBAC, BCrypt, валидация, чартерные заявки
+├── lab3/              # ЛР №3 (на базе ЛР №2): Spring Security (сессии + CSRF), RBAC, BCrypt, валидация, чартерные заявки
+│   ├── docker-compose.yml
+│   ├── backend/       # Spring Boot + Spring Security + JDBC + Jakarta Validation
+│   └── frontend/      # React SPA: вход/регистрация, личный кабинет, админ-панель, страница 403
+└── lab4/              # ЛР №4 (на базе ЛР №3): JUnit 5 + Mockito, MockMvc, Playwright E2E, Docker Compose (initdb.d), GitHub Actions CI
     ├── docker-compose.yml
-    ├── backend/       # Spring Boot + Spring Security + JDBC + Jakarta Validation
-    └── frontend/      # React SPA: вход/регистрация, личный кабинет, админ-панель, страница 403
+    ├── backend/       # Unit-тесты Service-слоя (Mockito) + MockMvc интеграционные тесты
+    └── frontend/      # React SPA + E2E-тесты Playwright (TypeScript)
 ```
 
 ## Архитектура (5 обязательных слоёв)
@@ -114,3 +118,30 @@ docker compose up --build -d
 cd lab3/backend && mvn test
 cd lab3/frontend && npm install && npm run build
 ```
+
+### Запуск ЛР №4 (`lab4/`)
+
+Полный запуск через Docker Compose (PostgreSQL с автоинициализацией через `/docker-entrypoint-initdb.d/` + backend + frontend SPA):
+```bash
+cd lab4
+docker compose up --build -d
+```
+
+- Веб-интерфейс (React SPA через Nginx): `http://localhost:5173`
+- Backend REST API: `http://localhost:8080/api/...`
+- Остановка контейнеров: `docker compose down`
+
+**Тестирование ЛР №4:**
+```bash
+# Unit-тесты (JUnit 5 + Mockito) и интеграционные тесты (Spring MockMvc)
+cd lab4/backend && mvn clean test
+
+# Сборка фронтенда и E2E-тесты (Playwright, при запущенном стеке)
+cd lab4/frontend
+npm ci && npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+**CI/CD (GitHub Actions):**
+- Конвейер описан в [`.github/workflows/ci.yml`](.github/workflows/ci.yml) и автоматически запускает сборку и тесты `lab4` при каждом `push` в `main`/`master` и в `pull_request`.
